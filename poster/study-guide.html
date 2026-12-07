@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sparse-Averaging Participation: a study guide</title>
+<style>
+:root{--ink:#121820;--mid:#44505f;--soft:#6b7684;--line:#d4dae1;--hi:#fdf6e8;
+ --send:#bf5b14;--recv:#0f6080;--ok:#1a6b4a;--bg:#fff;--box:#f6f8fa}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.52;
+ -webkit-font-smoothing:antialiased}
+.page{max-width:820px;margin:0 auto;padding:40px 44px 80px}
+h1{font-size:30px;line-height:1.16;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mid);font-size:15px;margin:0 0 4px}
+.by{color:var(--soft);font-size:13.5px;margin:0 0 22px}
+h2{font-size:21px;margin:38px 0 4px;letter-spacing:-.01em;padding-top:14px;border-top:2px solid var(--ink)}
+h2 .n{color:var(--soft);font-weight:700;margin-right:9px}
+h3{font-size:16.5px;margin:22px 0 3px}
+h4{font-size:14.5px;margin:16px 0 2px;color:var(--mid)}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:21px}
+li{margin:3.5px 0}
+b{font-weight:650}
+.dek{color:var(--mid);font-size:14.5px;margin:2px 0 10px;font-style:italic}
+.m{font-family:"Latin Modern Math","Cambria Math",Georgia,serif}
+.m i,i.v{font-family:"Latin Modern Math","Cambria Math",Georgia,serif;font-style:italic}
+.eq{font-family:"Latin Modern Math","Cambria Math",Georgia,serif;text-align:center;
+ margin:12px 0;font-size:17px;line-height:1.75}
+.eq.sm{font-size:15.5px}
+.frac{display:inline-block;vertical-align:-.52em;text-align:center;margin:0 .24em}
+.frac u{display:block;text-decoration:none;padding:0 .3em 1px}
+.frac s{display:block;text-decoration:none;border-top:1px solid currentColor;padding:1px .3em 0}
+.box{background:var(--box);border:1px solid var(--line);border-radius:7px;padding:12px 15px;margin:13px 0}
+.key{background:var(--hi);border-left:4px solid #e0a33a;border-radius:0 6px 6px 0;padding:11px 15px;margin:13px 0}
+.key .t,.box .t{font-size:11.5px;font-weight:750;letter-spacing:.075em;text-transform:uppercase;
+ color:#8a5c10;margin-bottom:4px}
+.box .t{color:var(--soft)}
+.new{background:#eef7f2;border-left:4px solid var(--ok)}
+.new .t{color:var(--ok)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+caption{caption-side:bottom;text-align:left;color:var(--soft);font-size:12.5px;padding-top:6px;line-height:1.45}
+th{text-align:right;font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+ color:var(--mid);border-bottom:1.5px solid var(--ink);padding:5px 8px}
+th .m,th .m *,.key .t .m,.box .t .m{text-transform:none;letter-spacing:0}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:4.5px 8px;border-bottom:1px solid var(--line)}
+td.n{font-variant-numeric:tabular-nums}
+.send{color:var(--send);font-weight:650}
+.recv{color:var(--recv);font-weight:650}
+.zero{color:var(--recv);font-weight:700}
+.grow{color:var(--send);font-weight:700}
+.tag{display:inline-block;background:var(--ok);color:#fff;font-size:10px;font-weight:750;
+ letter-spacing:.07em;text-transform:uppercase;padding:1.5px 6px;border-radius:3px;vertical-align:1.5px;margin-left:7px}
+.toc{background:var(--box);border:1px solid var(--line);border-radius:7px;padding:14px 18px;margin:18px 0 6px;font-size:14px}
+.toc ol{margin:5px 0 0;padding-left:20px;columns:2;column-gap:28px}
+.toc li{margin:2.5px 0}
+.toc a{color:var(--ink);text-decoration:none}
+.note{color:var(--mid);font-size:13.5px}
+hr.pb{border:0;height:0;margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#eef1f4;padding:1px 4px;border-radius:3px}
+.lede{font-size:16px;color:var(--mid);margin:0 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media print{
+ @page{size:A4 portrait;margin:16mm 15mm 15mm}
+ html{font-size:10.2pt}
+ .page{max-width:none;padding:0}
+ h2{break-after:avoid;break-before:auto}
+ h3,h4{break-after:avoid}
+ p,li{orphans:3;widows:3}
+ .box,.key,.eq,table,.toc{break-inside:avoid}
+ tr,td,th{break-inside:avoid}
+ thead{display:table-header-group}
+ hr.pb{break-before:page}
+ a{color:inherit;text-decoration:none}
+}
+</style></head><body><div class="page">
+
+<h1>Which half of participation does the<br>sparse-averaging contraction need?</h1>
+<p class="sub">A study guide: from zero to the frontier of this problem.</p>
+<p class="by">Companion to the CODEC-FM paper (NeurIPS 2026). Nirodya Pussadeniya, Deakin University.</p>
+
+<div class="toc">
+<div class="t" style="font-size:11.5px;font-weight:750;letter-spacing:.075em;text-transform:uppercase;color:#6b7684;margin-bottom:4px">What is in here</div>
+<ol>
+<li><a href="#s1">Prior studies</a></li>
+<li><a href="#s2">The main problem</a></li>
+<li><a href="#s3">Motivation</a></li>
+<li><a href="#s4">Where this affects</a></li>
+<li><a href="#s5">Contributions</a></li>
+<li><a href="#s6">Method</a></li>
+<li><a href="#s7">Results</a></li>
+<li><a href="#s8">How this is useful</a></li>
+<li><a href="#s9">How this can be extended</a></li>
+</ol>
+</div>
+
+<div class="box">
+<div class="t">How to read this</div>
+<p style="margin-top:2px">Ninety minutes, in order. Sections 1 to 5 are prose and set up the question; read them straight
+through in about twenty-five minutes. Section 6 is the mathematical core and is the only part that
+needs a pen: every proof is under a page and uses one tool, the three identities in &sect;6.2. Sections 7
+to 9 are numbers and consequences.</p>
+<p><b>If you have fifteen minutes</b>, read &sect;2, the two boxed theorems in &sect;6.3 and &sect;6.4, and the rule in &sect;8.</p>
+<p class="note" style="margin-bottom:2px">Provenance, so you know what is defensible as published. Theorems 1 to 3, the step-size floor and
+the staleness transfer are in the accepted two-page paper. Theorem 4 (<span class="m"><i>&rho;</i></span>),
+Theorem 5 (dispersion) and Proposition 6 (<span class="m"><i>&delta;</i></span>) extend it and are written
+here as part of the same development, each marked <span class="tag" style="margin-left:0">new</span>.
+Every number in this guide reproduces from a script named in &sect;7.6.</p>
+</div>
+
+<h3 style="margin-top:22px">Notation, once</h3>
+<table>
+<thead><tr><th style="width:17%">symbol</th><th style="width:83%;text-align:left">meaning</th></tr></thead>
+<tbody>
+<tr><td class="m"><i>m</i></td><td style="text-align:left">number of replicas holding the same parameters (same pipeline stage)</td></tr>
+<tr><td class="m"><i>p</i></td><td style="text-align:left">fraction of coordinates selected for averaging each round. Agora uses 0.05</td></tr>
+<tr><td class="m"><i>w<sub>i</sub></i>, <i>w&#772;</i></td><td style="text-align:left">replica <span class="m"><i>i</i></span>'s weights; the uniform mean over replicas</td></tr>
+<tr><td class="m"><i>&delta;<sub>i</sub></i></td><td style="text-align:left">deviation <span class="m"><i>w<sub>i</sub></i> &minus; <i>w&#772;</i></span> at one coordinate, so <span class="m">&sum;<i>&delta;<sub>i</sub></i> = 0</span></td></tr>
+<tr><td class="m"><i>S</i></td><td style="text-align:left">disagreement at that coordinate, <span class="m">&sum;<i>&delta;<sub>i</sub></i><sup>2</sup></span>. Model-wide: <span class="m">&#8214;&Delta;&#8214;<sup>2</sup></span></td></tr>
+<tr><td class="m"><i>G</i>, <span class="send"><i>&phi;<sub>g</sub></i></span></td><td style="text-align:left"><b class="send">send</b>: replicas whose values reach the reducer, and their fraction <span class="m">|<i>G</i>|/<i>m</i></span></td></tr>
+<tr><td class="m"><i>R</i>, <span class="recv"><i>&phi;<sub>s</sub></i></span></td><td style="text-align:left"><b class="recv">receive</b>: replicas that get the result back, and their fraction <span class="m">|<i>R</i>|/<i>m</i></span></td></tr>
+<tr><td class="m"><i>a</i>, <i>b</i></td><td style="text-align:left">what the reducer computes, <span class="m"><i>a</i> = <i>w&#772;</i> + <i>b</i></span>, with <span class="m"><i>b</i> = |<i>G</i>|<sup>&minus;1</sup>&sum;<sub><i>i</i>&isin;<i>G</i></sub><i>&delta;<sub>i</sub></i></span></td></tr>
+<tr><td class="m"><i>&psi;</i></td><td style="text-align:left">effective receive fraction, <span class="m"><i>&phi;<sub>s</sub></i> + <i>O</i>(1/<i>m</i>)</span>. The rate that actually governs convergence</td></tr>
+<tr><td class="m"><i>&rho;</i></td><td style="text-align:left">normalised correlation between the two failure events. 0 independent, 1 identical</td></tr>
+<tr><td class="m"><i>CV</i></td><td style="text-align:left">coefficient of variation of the aggregation weights, <span class="m">std(<i>u</i>)/mean(<i>u</i>)</span></td></tr>
+<tr><td class="m">&Pi;</td><td style="text-align:left">stale writes in flight, <span class="m">&tau;<i>p</i></span> for delay <span class="m">&tau;</span></td></tr>
+</tbody>
+</table>
+<p class="note">One warning that costs people an hour: <span class="m"><i>&phi;<sub>g</sub></i></span> is the
+<i>send</i> fraction and <span class="m"><i>&phi;<sub>s</sub></i></span> is the <i>receive</i> fraction. The
+subscripts are <b>g</b> for gather and <b>s</b> for scatter, which is the collective-operations naming, not
+send and receive.</p>
+
+<h2 id="s1"><span class="n">1</span>Prior studies</h2>
+<p class="dek">Four literatures touch this. Each gives something real, and each closes off the question we ask.</p>
+
+<h3>1.1 Sparse parameter averaging, the thing being analysed</h3>
+<p>Replicas train independently and periodically average a random <span class="m"><i>p</i></span>-fraction of
+their coordinates. This is SPARTA, used in AsyncMesh and in Agora. The guarantee in this line
+(Beton et al., ICLR-W 2025; Ajanthan et al., 2026) is one line:</p>
+<div class="eq sm">one round takes <span class="m">&#8214;&Delta;&#8214;<sup>2</sup></span> to <span class="m">(1&minus;<i>p</i>)&#8214;&Delta;&#8214;<sup>2</sup></span></div>
+<p>It is proved from the update <span class="m"><i>w<sub>i</sub></i><sub>:<i>&mu;</i></sub> &larr; <i>m</i><sup>&minus;1</sup>&sum;<sub><i>j</i></sub><i>w<sub>j</sub></i><sub>:<i>&mu;</i></sub></span>
+applied to every selected coordinate. <b>Assumption:</b> every replica both contributes and adopts.</p>
+
+<h3>1.2 Decentralized SGD and the mixing matrix</h3>
+<p>The dominant analysis writes a round as <span class="m"><i>W</i></span> acting on the stacked weights and
+bounds disagreement by the spectral gap. Koloskova et al. (ICML 2020), Definition 1, requires</p>
+<div class="eq sm"><span class="m"><i>W</i><b>1</b> = <b>1</b></span> &nbsp;&nbsp;and&nbsp;&nbsp; <span class="m"><b>1</b><sup>&#8868;</sup><i>W</i> = <b>1</b><sup>&#8868;</sup></span></div>
+<p>Recent systems work (Hewa Koneputugodage et al., ICML 2026) models failure as <i>weaker mixing</i>
+under a <span class="m"><i>W</i></span> taken symmetric and doubly stochastic. <b>The second condition is
+literally mean preservation.</b> Koloskova et al. themselves flag that requiring symmetry makes the
+setting less general than the directed and push-sum line.</p>
+
+<h3>1.3 Directed and non-doubly-stochastic consensus</h3>
+<p>When <span class="m"><b>1</b><sup>&#8868;</sup><i>W</i> &ne; <b>1</b><sup>&#8868;</sup></span> the mean is not
+conserved. This is classical (Fagnani and Zampieri, 2008), and the standard remedy is push-sum, which
+tracks a weight alongside the value and divides (Kempe et al. 2003; Nedi&cacute; and Olshevsky 2016;
+Assran et al., SGP, 2019). Weighted gossip is known to be unbiased with a non-conserved sum. The
+modern quantitative version (Liang, Sun, Cao and Shen, 2026) prices the whole problem by one number,
+<span class="m"><i>&delta;</i> = min<sub><i>i</i></sub> <i>&pi;<sub>i</sub></i></span>, and every bound it proves
+carries <span class="m">1/<i>&delta;</i></span>. <b>Assumption:</b> a unique, strictly positive stationary vector.
+Push-sum appears in no sparse-averaging system in this line.</p>
+
+<h3>1.4 Federated learning over noisy channels</h3>
+<p>Wei and Shen (2021) and Upadhyay and Hashemi (2023) find downlink noise more damaging than uplink.
+That is the channel-noise analogue of our result and is the nearest prior work. <b>Assumption:</b>
+Soft-DSGD bounds mean displacement by disagreement under a symmetric failure matrix justified by
+channel reciprocity, which is exactly the assumption that erases the send channel.</p>
+
+<div class="key">
+<div class="t">The gap, in one sentence</div>
+<p style="margin:2px 0">Every line above either assumes both events succeed, or assumes they fail
+together. Nobody separates them, and deployments lie between.</p>
+</div>
+
+<h2 id="s2"><span class="n">2</span>The main problem</h2>
+<p class="dek">One index that appears on the left of an update and not on the right.</p>
+
+<p>Look again at the update that every proof in &sect;1.1 starts from:</p>
+<div class="eq"><span class="m"><i>w<sub>i</sub></i><sub>:<i>&mu;</i></sub></span> &nbsp;&larr;&nbsp;
+<span class="frac"><u>1</u><s><span class="m"><i>m</i></span></s></span>
+<span class="m">&sum;<sub><i>j</i></sub> <i>w<sub>j</sub></i><sub>:<i>&mu;</i></sub></span></div>
+<p>The left-hand side carries the replica index <span class="m"><i>i</i></span>. <b>The right-hand side does
+not.</b> So the statement is: replica <span class="m"><i>i</i></span> adopts a quantity built from <i>all</i>
+replicas. Written out, that is two claims at once. Replica <span class="m"><i>i</i></span>
+<b class="send">contributed</b> to the sum, and replica <span class="m"><i>i</i></span>
+<b class="recv">adopted</b> the result.</p>
+
+<p>In a datacentre collective those arrive together and the conflation is harmless. In a permissionless
+mesh they are two network events, minutes apart, with different causes. A node can upload its slice and
+then lose the download. A node can be too slow to upload and still receive fine.</p>
+
+<table>
+<thead><tr><th>case</th><th style="text-align:left">what happened</th><th style="text-align:left">consequence</th></tr></thead>
+<tbody>
+<tr><td class="send">send fails</td><td style="text-align:left">adopted, never contributed</td><td style="text-align:left">the replicas still agree, but on a <b>shifted</b> value</td></tr>
+<tr><td class="recv">receive fails</td><td style="text-align:left">contributed, never adopted</td><td style="text-align:left">the value is right, but <b>disagreement stays</b></td></tr>
+</tbody>
+<caption>The two halves of participation. Theory assumes neither row occurs. Agora logs them as
+separate counters: <i>reduce success</i> and <i>averaging success</i>.</caption>
+</table>
+
+<p><b>The formal problem.</b> Let <span class="m"><i>G</i></span>, with
+<span class="m">|<i>G</i>| = <i>&phi;<sub>g</sub>m</i></span>, be the replicas whose values reach the reducer,
+and <span class="m"><i>R</i></span>, with <span class="m">|<i>R</i>| = <i>&phi;<sub>s</sub>m</i></span>, those
+that receive the result. The reducer forms
+<span class="m"><i>a</i> = |<i>G</i>|<sup>&minus;1</sup>&sum;<sub><i>i</i>&isin;<i>G</i></sub><i>w<sub>i</sub></i> = <i>w&#772;</i> + <i>b</i></span>,
+and the write is <span class="m"><i>w</i>&prime;<sub><i>i</i></sub> = <i>a</i></span> for
+<span class="m"><i>i</i>&isin;<i>R</i></span> and <span class="m"><i>w<sub>i</sub></i></span> otherwise.
+Setting <span class="m"><i>&phi;<sub>g</sub></i>=<i>&phi;<sub>s</sub></i>=1</span> recovers the standard operator.
+<b>What does each half of participation buy?</b></p>
+
+<div class="box">
+<div class="t">Why existing analyses cannot answer it</div>
+<p style="margin:2px 0">Double stochasticity is <span class="m"><b>1</b><sup>&#8868;</sup><i>W</i> = <b>1</b><sup>&#8868;</sup></span>,
+which <i>is</i> mean preservation. In that framework the send channel is not merely unstudied, it is
+<b>zero by assumption</b>, and no contraction factor can express it. Our operator loses double
+stochasticity the moment the two sets differ, because the columns of non-contributing replicas sum
+below one.</p>
+</div>
+
+<h2 id="s3"><span class="n">3</span>Motivation</h2>
+<p class="dek">Why anyone should care that two events were written as one.</p>
+
+<ol>
+<li><b>The failures are the normal case, not the tail.</b> Agora's 8.6B permissionless run ran 40 days with
+669 nodes joining and 607 leaving, at most 60 contributors at a time. Its all-reduce failure rate stays
+below 15% only at 200 Mbit/s, and is called possibly "too high for practical use" at lower bandwidth.</li>
+<li><b>The two events fail for different reasons.</b> Upload capacity, reducer liveness and download
+capacity are separate resources. Treating them as one number throws away the only knob an operator has.</li>
+<li><b>The systems already measure it.</b> Agora logs <i>reduce success</i> and <i>averaging success</i>
+separately, per node, per round, and reports discrete bands at 15/16 and at exactly 3/4. The
+instrumentation exists; the theory to read it does not.</li>
+<li><b>Reliability budget is finite.</b> You can harden the upload path or the download path, not both.
+Without the separation there is no principled answer to which.</li>
+<li><b>Guarantees are being quoted that do not hold.</b> If the effective rate is
+<span class="m"><i>p&phi;<sub>s</sub></i></span> and people tune on <span class="m"><i>p</i></span>, step
+sizes exceed their own sufficient condition. That is a correctness issue in published bounds, not a
+nicety.</li>
+</ol>
+
+<h2 id="s4"><span class="n">4</span>Where this affects</h2>
+<p class="dek">Six places, each tied to a specific result.</p>
+<table>
+<thead><tr><th style="width:26%">where</th><th style="width:44%;text-align:left">what changes</th><th style="width:30%;text-align:left">result</th></tr></thead>
+<tbody>
+<tr><td>Step size and LR schedules</td><td style="text-align:left">admissible <span class="m"><i>&eta;</i></span> shrinks; effective sparsity is <span class="m"><i>p&phi;<sub>s</sub></i></span>, not <span class="m"><i>p</i></span></td><td style="text-align:left">&sect;6.8</td></tr>
+<tr><td>Staleness correctors</td><td style="text-align:left">a corrector moves error between channels; tune it jointly with receive reliability</td><td style="text-align:left">&sect;7.5</td></tr>
+<tr><td>Protocol design</td><td style="text-align:left">coupling the two failures switches the send channel off at no bandwidth cost</td><td style="text-align:left">&sect;6.5</td></tr>
+<tr><td>Aggregation weighting</td><td style="text-align:left">weighting by sample count <i>is</i> a send-failure rate, and a permanent one</td><td style="text-align:left">&sect;6.6</td></tr>
+<tr><td>Reliability engineering</td><td style="text-align:left">spend the budget on the receive path; send failures are near free for agreement</td><td style="text-align:left">&sect;6.3</td></tr>
+<tr><td>Which theory applies</td><td style="text-align:left">neither doubly stochastic nor push-sum analysis covers the operator</td><td style="text-align:left">&sect;6.7</td></tr>
+</tbody>
+</table>
+
+<h2 id="s5"><span class="n">5</span>Contributions</h2>
+<ol>
+<li><b>The separation.</b> An operator with independent gather set <span class="m"><i>G</i></span> and
+scatter set <span class="m"><i>R</i></span>, solved exactly in one round for an arbitrary fixed weight
+configuration. No distributional assumption, no replica homogeneity, so heterogeneous data does not
+touch it.</li>
+<li><b>Theorem 1.</b> The receive path sets the contraction, and the send path is absent at leading order.
+At <span class="m"><i>&phi;<sub>s</sub></i>=1</span> replicas agree <i>exactly</i>, however few contributed.</li>
+<li><b>Theorem 3.</b> The send path instead displaces the agreed value, by
+<span class="m"><i>O</i>(1/<i>m</i>)</span>, a channel doubly stochastic mixing cannot represent.</li>
+<li><b>Consequences.</b> The admissible step size is smaller than published, with the effective rate
+<span class="m"><i>p&phi;<sub>s</sub></i></span>; and staleness correction is a finite-time transfer of
+error between the two channels.</li>
+<li><b>Theorem 4</b> <span class="tag">new</span>. One parameter <span class="m"><i>&rho;</i></span>
+interpolates between independent and correlated failure, closing the case the paper leaves open. It is an
+<i>architectural</i> choice, not noise.</li>
+<li><b>Theorem 5</b> <span class="tag">new</span>. <span class="m"><i>&phi;<sub>g</sub></i></span> is not a
+failure rate, it is a weight dispersion: <span class="m"><i>&phi;<sub>g</sub></i> = 1/(1+<i>CV</i><sup>2</sup>)</span>.
+Agora's sample-count weighting is therefore a permanent send-failure rate, and it inflates the consensus
+step by the reciprocal.</li>
+<li><b>Proposition 6</b> <span class="tag">new</span>. The push-sum framework's own imbalance parameter is
+zero for every incomplete round, and the two channels break its precondition in two different ways.</li>
+</ol>
+
+
+<h2 id="s6"><span class="n">6</span>Method</h2>
+<p class="dek">Everything below is exact for an arbitrary fixed <span class="m"><i>&delta;</i></span>. Only
+<span class="m"><i>G</i></span> and <span class="m"><i>R</i></span> are random. That is the whole reason the
+results survive heterogeneous data.</p>
+
+<h3>6.1 The operator</h3>
+<p>Fix one selected coordinate. Replica deviations <span class="m"><i>&delta;<sub>i</sub></i> = <i>w<sub>i</sub></i> &minus; <i>w&#772;</i></span>
+satisfy <span class="m">&sum;<i>&delta;<sub>i</sub></i>=0</span>; write <span class="m"><i>S</i>=&sum;<i>&delta;<sub>i</sub></i><sup>2</sup></span>.
+Draw <span class="m"><i>G</i></span> and <span class="m"><i>R</i></span> uniformly and independently. Then</p>
+<div class="eq"><span class="m"><i>a</i> = <i>w&#772;</i> + <i>b</i></span>, &nbsp;&nbsp;
+<span class="m"><i>b</i> :=</span> <span class="frac"><u>1</u><s><span class="m">|<i>G</i>|</span></s></span>
+<span class="m">&sum;<sub><i>i</i>&isin;<i>G</i></sub> <i>&delta;<sub>i</sub></i></span>
+&nbsp;&nbsp;and&nbsp;&nbsp;
+<span class="m"><i>w</i>&prime;<sub><i>i</i></sub> = <i>a</i></span> for <span class="m"><i>i</i>&isin;<i>R</i></span>,
+&nbsp;<span class="m"><i>w</i>&prime;<sub><i>i</i></sub> = <i>w<sub>i</sub></i></span> otherwise.</div>
+<p>Two quantities matter afterwards: how much disagreement is <b>retained</b>, and how far the agreed
+value <b>moved</b>. They turn out to be governed by different halves of participation.</p>
+
+<h3>6.2 The only tool</h3>
+<p>Three finite-population identities for a uniform <span class="m"><i>A</i>&sube;[<i>m</i>]</span>,
+<span class="m">|<i>A</i>|=<i>k</i></span>, over the fixed population
+<span class="m">{<i>&delta;<sub>i</sub></i>}</span> with <span class="m">&sum;<i>&delta;<sub>i</sub></i>=0</span>:</p>
+<div class="eq sm">
+<span class="m">&#120124;[&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i>] = 0</span>, &nbsp;&nbsp;
+<span class="m">&#120124;[(&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i>)<sup>2</sup>] =</span>
+<span class="frac"><u><span class="m"><i>k</i>(<i>m</i>&minus;<i>k</i>)</span></u><s><span class="m"><i>m</i>&minus;1</span></s></span>
+<span class="frac"><u><span class="m"><i>S</i></span></u><s><span class="m"><i>m</i></span></s></span>, &nbsp;&nbsp;
+<span class="m">&#120124;[&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i><sup>2</sup>] =</span>
+<span class="frac"><u><span class="m"><i>k</i></span></u><s><span class="m"><i>m</i></span></s></span><span class="m"><i>S</i></span>
+</div>
+<p class="note">That is the entire toolkit. Both theorems are two applications each, one over
+<span class="m"><i>G</i></span> and one over <span class="m"><i>R</i></span>. If you can follow those three
+lines you can follow every proof in this guide.</p>
+
+<h3>6.3 Theorem 1: the receive path sets the contraction</h3>
+<div class="box"><div class="t">Theorem 1</div>
+<p style="margin:2px 0">With <span class="m"><i>S</i>&prime; = &sum;<sub><i>i</i></sub>(<i>w</i>&prime;<sub><i>i</i></sub> &minus; <i>w&#772;</i>&prime;)<sup>2</sup></span>,</p>
+<div class="eq" style="margin:8px 0">
+<span class="frac"><u><span class="m">&#120124;[<i>S</i>&prime;]</span></u><s><span class="m"><i>S</i></span></s></span>
+<span class="m">= (1 &minus; <i>&phi;<sub>s</sub></i>) +</span>
+<span class="frac"><u><span class="m"><i>&phi;<sub>s</sub></i>(1&minus;<i>&phi;<sub>s</sub></i>)</span></u><s><span class="m"><i>m</i>&minus;1</span></s></span>
+<span style="font-size:1.35em;vertical-align:-.15em">[</span>
+<span class="frac"><u><span class="m">1&minus;<i>&phi;<sub>g</sub></i></span></u><s><span class="m"><i>&phi;<sub>g</sub></i></span></s></span>
+<span class="m">&minus; 1</span>
+<span style="font-size:1.35em;vertical-align:-.15em">]</span></div>
+<p style="margin:2px 0">Over the whole model, <span class="m">&#120124;&#8214;&Delta;&prime;&#8214;<sup>2</sup> = (1&minus;<i>p&psi;</i>)&#8214;&Delta;&#8214;<sup>2</sup></span>
+with <span class="m"><i>&psi;</i> = <i>&phi;<sub>s</sub></i> + <i>O</i>(1/<i>m</i>)</span>.</p>
+</div>
+
+<h4>Proof</h4>
+<p>Since <span class="m"><i>w&#772;</i>&prime; &minus; <i>w&#772;</i> = (|<i>R</i>|<i>b</i> + <i>&sigma;<sub>g</sub></i>)/<i>m</i></span>
+with <span class="m"><i>&sigma;<sub>g</sub></i> := &sum;<sub><i>i</i>&notin;<i>R</i></sub><i>&delta;<sub>i</sub></i></span>,
+split the sum by membership of <span class="m"><i>R</i></span>:</p>
+<div class="eq sm"><span class="m"><i>S</i>&prime; = &sum;<sub><i>i</i></sub>(<i>w</i>&prime;<sub><i>i</i></sub>&minus;<i>w&#772;</i>)<sup>2</sup> &minus; <i>m</i>(<i>w&#772;</i>&prime;&minus;<i>w&#772;</i>)<sup>2</sup>
+= |<i>R</i>|<i>b</i><sup>2</sup> + &sum;<sub><i>i</i>&notin;<i>R</i></sub><i>&delta;<sub>i</sub></i><sup>2</sup> &minus; (|<i>R</i>|<i>b</i>+<i>&sigma;<sub>g</sub></i>)<sup>2</sup>/<i>m</i></span></div>
+<p>Take <span class="m">&#120124;<sub><i>G</i></sub></span> with <span class="m"><i>R</i>,<i>&delta;</i></span>
+fixed. By the identities, <span class="m">&#120124;<sub><i>G</i></sub>[<i>b</i>]=0</span> and
+<span class="m">&#120124;<sub><i>G</i></sub>[<i>b</i><sup>2</sup>] = (<i>m</i>&minus;|<i>G</i>|)<i>S</i>/(|<i>G</i>|<i>m</i>(<i>m</i>&minus;1))</span>.
+The cross term dies with <span class="m">&#120124;[<i>b</i>]</span>, leaving</p>
+<div class="eq sm"><span class="m">&#120124;<sub><i>G</i></sub>[<i>S</i>&prime;] = |<i>R</i>|(1&minus;|<i>R</i>|/<i>m</i>)&#120124;<sub><i>G</i></sub>[<i>b</i><sup>2</sup>]
++ &sum;<sub><i>i</i>&notin;<i>R</i></sub><i>&delta;<sub>i</sub></i><sup>2</sup> &minus; <i>&sigma;<sub>g</sub></i><sup>2</sup>/<i>m</i></span></div>
+<p>Now take <span class="m">&#120124;<sub><i>R</i></sub></span>, again by the identities:
+<span class="m">&#120124;<sub><i>R</i></sub>[&sum;<sub><i>i</i>&notin;<i>R</i></sub><i>&delta;<sub>i</sub></i><sup>2</sup>] = (1&minus;<i>&phi;<sub>s</sub></i>)<i>S</i></span>
+and <span class="m">&#120124;<sub><i>R</i></sub>[<i>&sigma;<sub>g</sub></i><sup>2</sup>] = <i>&phi;<sub>s</sub></i>(1&minus;<i>&phi;<sub>s</sub></i>)<i>mS</i>/(<i>m</i>&minus;1)</span>.
+Substituting <span class="m">|<i>R</i>|=<i>&phi;<sub>s</sub>m</i></span>,
+<span class="m">|<i>G</i>|=<i>&phi;<sub>g</sub>m</i></span> gives the three terms</p>
+<div class="eq sm">
+<span class="frac"><u><span class="m"><i>&phi;<sub>s</sub></i>(1&minus;<i>&phi;<sub>s</sub></i>)(1&minus;<i>&phi;<sub>g</sub></i>)</span></u><s><span class="m"><i>&phi;<sub>g</sub></i>(<i>m</i>&minus;1)</span></s></span><span class="m"><i>S</i></span>
+<span class="m">&nbsp;+&nbsp; (1&minus;<i>&phi;<sub>s</sub></i>)<i>S</i> &nbsp;&minus;&nbsp;</span>
+<span class="frac"><u><span class="m"><i>&phi;<sub>s</sub></i>(1&minus;<i>&phi;<sub>s</sub></i>)</span></u><s><span class="m"><i>m</i>&minus;1</span></s></span><span class="m"><i>S</i></span>
+</div>
+<p>which is the theorem. <span style="float:right">&#9633;</span></p>
+
+<div class="key">
+<div class="t">The surprise, and it is the whole paper</div>
+<p style="margin:2px 0">Set <span class="m"><i>&phi;<sub>s</sub></i>=1</span>. Both correction terms carry a
+factor <span class="m">(1&minus;<i>&phi;<sub>s</sub></i>)</span>, so
+<span class="m">&#120124;[<i>S</i>&prime;]=0</span> <b>for any <span class="m"><i>&phi;<sub>g</sub></i>&gt;0</span></b>.
+If every replica receives, the replicas agree <i>exactly</i>, even if only one of them contributed.
+Everyone adopting the <i>same</i> number is consensus, whatever that number is. <b>Sending is not what the
+contraction needs.</b></p>
+</div>
+<p>Two more readings. (i) <span class="m"><i>&phi;<sub>g</sub></i>=<i>&phi;<sub>s</sub></i>=1</span> recovers
+the classical factor <span class="m">(1&minus;<i>p</i>)</span>. (ii)
+<span class="m"><i>&psi;</i>=<i>&phi;<sub>s</sub></i>+<i>O</i>(1/<i>m</i>)</span>, so the send path is absent
+from the consensus recursion at leading order. So what <i>does</i> sending cost?</p>
+
+<h3>6.4 Theorem 3: the send path moves the mean</h3>
+<div class="box"><div class="t">Theorem 3</div>
+<p style="margin:2px 0">With <span class="m"><i>v</i> := <i>S</i>/<i>m</i></span>,</p>
+<div class="eq" style="margin:8px 0">
+<span class="m">&#120124;[(<i>w&#772;</i>&prime;&minus;<i>w&#772;</i>)<sup>2</sup>] =</span>
+<span class="frac"><u><span class="m"><i>v</i></span></u><s><span class="m"><i>m</i>&minus;1</span></s></span>
+<span style="font-size:1.35em;vertical-align:-.15em">[</span>
+<span class="m"><i>&phi;<sub>s</sub></i><sup>2</sup></span>
+<span class="frac"><u><span class="m">1&minus;<i>&phi;<sub>g</sub></i></span></u><s><span class="m"><i>&phi;<sub>g</sub></i></span></s></span>
+<span class="m">+ <i>&phi;<sub>s</sub></i>(1&minus;<i>&phi;<sub>s</sub></i>)</span>
+<span style="font-size:1.35em;vertical-align:-.15em">]</span></div>
+</div>
+<h4>Proof</h4>
+<p>One line: <span class="m">&#120124;[(<i>w&#772;</i>&prime;&minus;<i>w&#772;</i>)<sup>2</sup>] = (|<i>R</i>|<sup>2</sup>&#120124;<sub><i>G</i></sub>[<i>b</i><sup>2</sup>] + &#120124;<sub><i>R</i></sub>[<i>&sigma;<sub>g</sub></i><sup>2</sup>])/<i>m</i><sup>2</sup></span>;
+substitute the same two identities. <span style="float:right">&#9633;</span></p>
+
+<p>The bracket holds both channels side by side. The <b class="send">send term</b>
+<span class="m"><i>&phi;<sub>s</sub></i><sup>2</sup>(1&minus;<i>&phi;<sub>g</sub></i>)/<i>&phi;<sub>g</sub></i></span>
+diverges as <span class="m"><i>&phi;<sub>g</sub></i>&rarr;0</span> and vanishes at
+<span class="m"><i>&phi;<sub>g</sub></i>=1</span>. The <b class="recv">receive term</b>
+<span class="m"><i>&phi;<sub>s</sub></i>(1&minus;<i>&phi;<sub>s</sub></i>)</span> peaks at
+<span class="m"><i>&phi;<sub>s</sub></i>=&frac12;</span> and vanishes at both ends. At full participation the
+mean is preserved exactly, as it must be.</p>
+
+<div class="key">
+<div class="t">Different rates, not just different terms</div>
+<p style="margin:2px 0">Contraction is <span class="m"><i>O</i>(1)</span>. Displacement is
+<span class="m"><i>O</i>(1/<i>m</i>)</span>. <b>The two channels shrink at different rates as a deployment
+grows</b>, which is why the asymmetry is a design rule rather than a curiosity. A pre-registered
+prediction that the send path would dominate at small <span class="m"><i>m</i></span> is falsified at every
+tested <span class="m"><i>m</i></span>, including <span class="m"><i>m</i>=4</span>.</p>
+</div>
+
+<h3>6.5 Theorem 4: one knob between the two regimes <span class="tag">new</span></h3>
+<p>Correlated failure is covered by existing theory, independent failure is not, and deployments lie
+between. Let <span class="m"><i>c</i> = &#120124;|<i>G</i>&cap;<i>R</i>|/<i>m</i> &minus; <i>&phi;<sub>g</sub>&phi;<sub>s</sub></i></span>
+be the <b>overlap excess</b> over independence. The same two identities, now keeping the
+<span class="m"><i>G</i></span>-<span class="m"><i>R</i></span> cross term, give exactly</p>
+<div class="eq sm">
+<span class="m">&#120124;[(<i>w&#772;</i>&prime;&minus;<i>w&#772;</i>)<sup>2</sup>] =</span>
+<span class="frac"><u><span class="m"><i>v</i></span></u><s><span class="m"><i>m</i>&minus;1</span></s></span>
+<span style="font-size:1.3em;vertical-align:-.15em">[</span>
+<span class="m"><i>&phi;<sub>s</sub></i><sup>2</sup></span><span class="frac"><u><span class="m">1&minus;<i>&phi;<sub>g</sub></i></span></u><s><span class="m"><i>&phi;<sub>g</sub></i></span></s></span>
+<span class="m">+ <i>&phi;<sub>s</sub></i>(1&minus;<i>&phi;<sub>s</sub></i>) &minus; 2</span>
+<span class="frac"><u><span class="m"><i>&phi;<sub>s</sub></i></span></u><s><span class="m"><i>&phi;<sub>g</sub></i></span></s></span><span class="m"><i>c</i></span>
+<span style="font-size:1.3em;vertical-align:-.15em">]</span></div>
+<p>At equal rates <span class="m"><i>&phi;<sub>g</sub></i>=<i>&phi;<sub>s</sub></i>=<i>&phi;</i></span>,
+writing <span class="m"><i>&rho;</i></span> for the normalised overlap correlation, the whole bracket
+collapses to one term:</p>
+<div class="eq">
+<span class="m">&#120124;[(<i>w&#772;</i>&prime;&minus;<i>w&#772;</i>)<sup>2</sup>] =</span>
+<span class="frac"><u><span class="m">2<i>&phi;</i>(1&minus;<i>&phi;</i>)(1&minus;<i>&rho;</i>)</span></u><s><span class="m"><i>m</i>&minus;1</span></s></span><span class="m"><i>v</i></span></div>
+<div class="box new"><div class="t">What this says</div>
+<p style="margin:2px 0"><span class="m"><i>&rho;</i></span> is an <b>architectural choice</b>, not noise. A
+collective all-reduce is all-or-nothing, so <span class="m"><i>G</i>=<i>R</i></span>,
+<span class="m"><i>&rho;</i>=1</span>, the send channel is zero and the classical theory is exactly right.
+Pool- or aggregator-based sparse averaging with per-phase failure sits at
+<span class="m"><i>&rho;</i>&asymp;0</span>, where it is exactly wrong. <b>Free design rule:</b> have a
+replica that fails to contribute also decline to adopt. That one client-side coupling drives
+<span class="m"><i>&rho;</i>&rarr;1</span> and switches off the send channel at no communication cost.</p>
+</div>
+
+<h3>6.6 Theorem 5: <span class="m"><i>&phi;<sub>g</sub></i></span> is a dispersion, not a failure rate <span class="tag">new</span></h3>
+<p>So far <span class="m"><i>G</i></span> was a uniformly random set. Real reducers do not average
+uniformly. Agora weights each sender <b>by the number of samples it processed since the last round</b>; a
+zero-weight sender, in their words, absorbs but adds nothing. That is a replica that adopts without
+contributing, created by the protocol rather than by a dropped packet.</p>
+<p>So take <i>arbitrary</i> aggregation weights <span class="m"><i>u</i></span> with
+<span class="m">&sum;<i>u<sub>i</sub></i>=1</span>, and let every replica receive. Then
+<span class="m"><i>w&#772;</i>&prime; = &sum;<i>u<sub>i</sub>w<sub>i</sub></i></span>, so using
+<span class="m">&sum;<i>&delta;<sub>i</sub></i>=0</span>,</p>
+<div class="eq sm"><span class="m"><i>w&#772;</i>&prime; &minus; <i>w&#772;</i> = &sum;<sub><i>i</i></sub><i>u<sub>i</sub>&delta;<sub>i</sub></i>
+= &sum;<sub><i>i</i></sub><i>c<sub>i</sub>&delta;<sub>i</sub></i></span>, &nbsp;&nbsp;
+<span class="m"><i>c<sub>i</sub></i> := <i>u<sub>i</sub></i> &minus; 1/<i>m</i></span>, &nbsp;&nbsp; <span class="m">&sum;<i>c<sub>i</sub></i>=0</span></div>
+<p>For zero-sum exchangeable <span class="m"><i>&delta;</i></span> we have
+<span class="m">&#120124;[<i>&delta;<sub>i</sub></i><sup>2</sup>]=<i>S</i>/<i>m</i></span> and
+<span class="m">&#120124;[<i>&delta;<sub>i</sub>&delta;<sub>j</sub></i>]=&minus;<i>S</i>/(<i>m</i>(<i>m</i>&minus;1))</span>, so</p>
+<div class="eq sm"><span class="m">&#120124;[(&sum;<i>c<sub>i</sub>&delta;<sub>i</sub></i>)<sup>2</sup>]
+= </span><span class="frac"><u><span class="m"><i>S</i></span></u><s><span class="m"><i>m</i></span></s></span><span class="m">&sum;<i>c<sub>i</sub></i><sup>2</sup>
+&minus; </span><span class="frac"><u><span class="m"><i>S</i></span></u><s><span class="m"><i>m</i>(<i>m</i>&minus;1)</span></s></span><span class="m">[(&sum;<i>c<sub>i</sub></i>)<sup>2</sup>&minus;&sum;<i>c<sub>i</sub></i><sup>2</sup>]
+= </span><span class="frac"><u><span class="m"><i>S</i>&sum;<sub><i>i</i></sub>(<i>u<sub>i</sub></i>&minus;1/<i>m</i>)<sup>2</sup></span></u><s><span class="m"><i>m</i>&minus;1</span></s></span></div>
+<p>Now <span class="m">&sum;(<i>u<sub>i</sub></i>&minus;1/<i>m</i>)<sup>2</sup> = <i>m</i>&middot;Var(<i>u</i>) = <i>CV</i><sup>2</sup>/<i>m</i></span>,
+so the whole thing is <span class="m">(<i>S</i>/<i>m</i>)<i>CV</i><sup>2</sup>/(<i>m</i>&minus;1)</span>.
+Compare Theorem 3 at <span class="m"><i>&phi;<sub>s</sub></i>=1</span>, which is
+<span class="m">(<i>S</i>/<i>m</i>)(1&minus;<i>&phi;<sub>g</sub></i>)/<i>&phi;<sub>g</sub></i>/(<i>m</i>&minus;1)</span>.
+Equate:</p>
+<div class="box"><div class="t">Theorem 5</div>
+<div class="eq" style="margin:8px 0">
+<span class="m"><i>CV</i><sup>2</sup> =</span>
+<span class="frac"><u><span class="m">1&minus;<i>&phi;<sub>g</sub></i></span></u><s><span class="m"><i>&phi;<sub>g</sub></i></span></s></span>
+&nbsp;&nbsp;&#8660;&nbsp;&nbsp;
+<span class="m"><i>&phi;<sub>g</sub></i> =</span>
+<span class="frac"><u>1</u><s><span class="m">1 + <i>CV</i><sup>2</sup></span></s></span>
+</div>
+<p style="margin:2px 0">Dropping a <span class="m">(1&minus;<i>&phi;<sub>g</sub></i>)</span> fraction of
+contributors and weighting the survivors by sample count are the <b>same perturbation</b> at matched
+dispersion.</p>
+</div>
+<p><b>Uniform sampling is the special case.</b> Put <span class="m"><i>u<sub>i</sub></i>=1/|<i>G</i>|</span>
+on <span class="m"><i>G</i></span> and 0 elsewhere. Then
+<span class="m">Var(<i>u</i>) = 1/(|<i>G</i>|<i>m</i>) &minus; 1/<i>m</i><sup>2</sup></span> and
+<span class="m"><i>CV</i><sup>2</sup> = <i>m</i>/|<i>G</i>| &minus; 1 = (1&minus;<i>&phi;<sub>g</sub></i>)/<i>&phi;<sub>g</sub></i></span>
+exactly, for every <span class="m"><i>m</i></span>. So <span class="m"><i>&phi;<sub>g</sub></i></span> never
+cared about failure. It cares about <b>weight dispersion</b>, and failure is only one way to get it.</p>
+
+<div class="box new"><div class="t">Two consequences, and they are the sharp ones</div>
+<p><b>1. It voids the reason send was cheap.</b> Theorem 3 is zero-mean <i>because</i>
+<span class="m"><i>G</i></span> is redrawn uniformly each round. Sample counts <b>persist</b>, and a node
+that processed more samples has also moved further, so the weights correlate with the deviations. The
+displacement stops averaging out. Measured at matched <span class="m"><i>CV</i></span>=0.5,
+<span class="m"><i>m</i></span>=16: fresh draws give mean 0 with rms growing as
+<span class="m">&radic;<i>T</i></span>; persistent weights give a mean growing <b>linearly in
+<span class="m"><i>T</i></span></b> (&sect;7.4).</p>
+<p style="margin-bottom:2px"><b>2. It rescales the step the consensus takes.</b> If replica
+<span class="m"><i>i</i></span> does work <span class="m"><i>s<sub>i</sub></i></span> and
+<span class="m"><i>u<sub>i</sub></i> &prop; <i>s<sub>i</sub></i></span>, then
+<span class="m">&sum;<i>u<sub>i</sub>s<sub>i</sub></i>/<i>s&#772;</i> = &#120124;[<i>s</i><sup>2</sup>]/&#120124;[<i>s</i>]<sup>2</sup> = 1+<i>CV</i><sup>2</sup> = 1/<i>&phi;<sub>g</sub></i></span>,
+an algebraic identity. <b>The weighted consensus advances <span class="m">1/<i>&phi;<sub>g</sub></i></span>
+times the work-proportional step the uniform mean would take</b>, and no learning-rate schedule sees it.
+Free fix: weight <i>gradients</i> by samples, average <i>parameters</i> uniformly.</p>
+</div>
+
+<h3>6.7 Proposition 6: the remedy's own parameter is zero here <span class="tag">new</span></h3>
+<p>&sect;1.3 named push-sum as the remedy for non-doubly-stochastic mixing. Does its theory reach our
+operator? Write the round as a matrix. With
+<span class="m"><i>D</i> = diag(<b>1</b>[<i>i</i>&notin;<i>R</i>])</span>,</p>
+<div class="eq sm"><span class="m"><i>M</i> = <i>D</i> + |<i>G</i>|<sup>&minus;1</sup> <b>1</b><sub><i>R</i></sub><b>1</b><sub><i>G</i></sub><sup>&#8868;</sup></span></div>
+<p>Order the coordinates as <span class="m">(<i>R</i>, <i>R</i><sup>c</sup>)</span>. Rows in
+<span class="m"><i>R</i></span> carry <span class="m">1/|<i>G</i>|</span> on the
+<span class="m"><i>G</i></span> columns; rows outside are rows of the identity. So
+<span class="m"><i>M</i></span> is block upper triangular with an identity block, and the
+<span class="m"><i>R</i></span>-block is rank one. Hence</p>
+<div class="eq sm">spec(<span class="m"><i>M</i></span>) = <span class="m">{1}<sup><i>m</i>&minus;|<i>R</i>|</sup> &cup; {<i>k</i>/|<i>G</i>|} &cup; {0}<sup>|<i>R</i>|&minus;1</sup></span>,&nbsp;&nbsp;<span class="m"><i>k</i>=|<i>G</i>&cap;<i>R</i>|</span></div>
+<p>Liang et al. (2026) price every bound by
+<span class="m"><i>&delta;</i> := min<sub><i>i</i></sub> <i>&pi;<sub>i</sub></i></span>, the smallest entry
+of the stationary vector, with <span class="m"><i>&delta;</i>&isin;(0,1/<i>m</i>]</span> and
+<span class="m"><i>&delta;</i>=1/<i>m</i></span> exactly when the matrix is doubly stochastic. Consensus,
+stability and excess risk all carry <span class="m">1/<i>&delta;</i></span>, and the definition
+<b>requires <span class="m"><i>&pi;</i></span> unique and strictly positive</b>. Reading the spectrum:</p>
+<table>
+<thead><tr><th>the round</th><th style="text-align:left">what breaks</th><th><span class="m"><i>&delta;</i></span></th></tr></thead>
+<tbody>
+<tr><td><span class="m"><i>&phi;<sub>g</sub></i>=<i>&phi;<sub>s</sub></i>=1</span></td><td style="text-align:left">nothing; the operator is doubly stochastic</td><td class="n">1/<span class="m"><i>m</i></span></td></tr>
+<tr><td><span class="send">send</span> incomplete</td><td style="text-align:left">a non-contributor is <b>transient</b>, so it carries no stationary mass: <span class="m"><i>&pi;</i></span> is not strictly positive</td><td class="n grow">0</td></tr>
+<tr><td><span class="recv">receive</span> incomplete</td><td style="text-align:left">a non-receiver is <b>absorbing</b>, so the mass has nowhere unique to sit: <span class="m"><i>&pi;</i></span> is not unique</td><td class="n grow">0</td></tr>
+</tbody>
+<caption>Exhaustive over all 4930 subset pairs at <span class="m"><i>m</i></span>=5,&thinsp;6: the spectrum
+holds in every case and so does every verdict.</caption>
+</table>
+<p>So <span class="m"><i>&delta;</i>=0</span> for <b>every</b> incomplete round and the
+<span class="m">1/<i>&delta;</i></span> bounds say nothing. Note the shape of it: the two channels break the
+precondition in <b>two different ways</b>, so the send and receive asymmetry reappears in the Perron
+structure by a route completely independent of Theorems 1 and 3. Push-sum the <i>algorithm</i> may still
+help; the analysis that licenses it does not transfer.</p>
+
+<h3>6.8 The admissible step size</h3>
+<p>Compose Theorem 1 with a standard local-SGD recursion. For <span class="m"><i>L</i></span>-smooth
+objectives the floor condition is</p>
+<div class="eq"><span class="m"><i>&eta;</i> &lt;</span>
+<span class="frac"><u><span class="m"><i>p&phi;<sub>s</sub></i></span></u><s><span class="m"><i>c</i>(1&minus;<i>p&phi;<sub>s</sub></i>)<i>L</i></span></s></span>,
+&nbsp;&nbsp;<span class="m"><i>c</i> = 2 + <i>C</i>/2</span></div>
+<p>Two things follow. First, the published form
+<span class="m"><i>&eta;</i> &lt; <i>p</i>/[2(1&minus;<i>p</i>)<i>L</i>]</span> controls the
+<span class="m">2<i>&eta;L</i></span> term alone and leaves no room for
+<span class="m"><i>C&eta;</i><sup>2</sup><i>L</i><sup>2</sup></span>, so it is <b>not by itself
+sufficient</b>; since <span class="m"><i>&eta;L</i>&le;&frac12;</span> we have
+<span class="m"><i>C&eta;</i><sup>2</sup><i>L</i><sup>2</sup> &le; <i>C&eta;L</i>/2</span> and the constant
+absorbs it. Only the admissible range changes; the floors are unaffected. Second, and practically,
+<b>the effective sparsity is <span class="m"><i>p&phi;<sub>s</sub></i></span>, not
+<span class="m"><i>p</i></span></b>: a run losing a quarter of its returns averages 3.75% of coordinates
+rather than 5%, so a step size tuned on the nominal <span class="m"><i>p</i></span> exceeds its own
+sufficient condition.</p>
+
+
+<h2 id="s7"><span class="n">7</span>Results</h2>
+<p class="dek">Every number here is a prediction with no fitted constant, next to a measurement.</p>
+
+<h3>7.1 The operator behaves as derived</h3>
+<p>Theorems 1 and 3 driven against the real sparse-averaging implementation on a <b>training</b>
+transformer, <span class="m"><i>m</i></span>=16, <span class="m"><i>p</i></span>=0.25. Max deviation over
+all 11 configurations: <b>3.2&times;10<sup>&minus;3</sup></b>.</p>
+<table>
+<thead><tr><th><span class="m"><i>&phi;<sub>g</sub></i></span></th><th><span class="m"><i>&phi;<sub>s</sub></i></span></th><th>disagr. meas.</th><th>Theorem 1</th><th>mean shift meas.</th><th>Theorem 3</th></tr></thead>
+<tbody>
+<tr><td class="n">1.00</td><td class="n">1.00</td><td class="n zero">0.00000</td><td class="n">0.00000</td><td class="n">0.00000</td><td class="n">0.00000</td></tr>
+<tr><td class="n">0.75</td><td class="n">1.00</td><td class="n zero">0.00000</td><td class="n">0.00000</td><td class="n grow">0.02222</td><td class="n">0.02222</td></tr>
+<tr><td class="n">0.50</td><td class="n">1.00</td><td class="n zero">0.00000</td><td class="n">0.00000</td><td class="n grow">0.06665</td><td class="n">0.06667</td></tr>
+<tr><td class="n">1.00</td><td class="n">0.75</td><td class="n">0.23539</td><td class="n">0.23750</td><td class="n">0.01243</td><td class="n">0.01250</td></tr>
+<tr><td class="n">0.50</td><td class="n">0.50</td><td class="n">0.49936</td><td class="n">0.50000</td><td class="n">0.03465</td><td class="n">0.03333</td></tr>
+</tbody>
+<caption>Read the first block. At <span class="m"><i>&phi;<sub>s</sub></i></span>=1 the retained
+disagreement is <b>exactly zero</b> for every <span class="m"><i>&phi;<sub>g</sub></i></span> down to 0.50,
+while the mean shift grows monotonically. The two channels, separated, in one table.</caption>
+</table>
+
+<h3>7.2 Moving a fixed failure budget</h3>
+<p>Hold total failure at 25% and vary only <i>which path absorbs it</i>.
+<span class="m"><i>m</i></span>=16, 3 seeds.</p>
+<table>
+<thead><tr><th>send / recv</th><th><span class="m"><i>&psi;</i></span></th><th>val loss</th><th>predicted displacement</th></tr></thead>
+<tbody>
+<tr><td class="n">0.00 / 0.25</td><td class="n">0.763</td><td class="n">4.0584</td><td class="n">0.0125</td></tr>
+<tr><td class="n">0.06 / 0.19</td><td class="n">0.822</td><td class="n">4.0521</td><td class="n">0.0131</td></tr>
+<tr><td class="n">0.13 / 0.13</td><td class="n">0.881</td><td class="n">4.0449</td><td class="n">0.0146</td></tr>
+<tr><td class="n">0.19 / 0.06</td><td class="n">0.941</td><td class="n">4.0382</td><td class="n">0.0174</td></tr>
+<tr><td class="n">0.25 / 0.00</td><td class="n">1.000</td><td class="n zero">4.0328</td><td class="n grow">0.0222</td></tr>
+</tbody>
+<caption>Loss tracks the predicted contraction <span class="m"><i>&psi;</i></span> at all five splits while
+the predicted displacement moves the <b>opposite</b> way. Each seed is monotone across all five splits;
+three independent five-point orderings agreeing by chance has probability
+<span class="m">&asymp;5&times;10<sup>&minus;6</sup></span>. No reading of the
+<span class="m"><i>&phi;<sub>s</sub></i></span>=1 corner predicts this opposing motion.</caption>
+</table>
+
+<h3>7.3 The <span class="m"><i>&rho;</i></span> interpolation</h3>
+<table>
+<thead><tr><th><span class="m"><i>&rho;</i></span></th><th style="text-align:left">regime</th><th>measured</th><th>Theorem 4</th><th><span class="m">&#120124;[<i>S</i>&prime;]/<i>S</i></span></th></tr></thead>
+<tbody>
+<tr><td class="n">&minus;1</td><td style="text-align:left">anti-correlated</td><td class="n grow">1.00643</td><td class="n">1.00000</td><td class="n">0.46616</td></tr>
+<tr><td class="n">0</td><td style="text-align:left">independent, Theorem 3</td><td class="n grow">0.49690</td><td class="n">0.50000</td><td class="n">0.50005</td></tr>
+<tr><td class="n">+1</td><td style="text-align:left"><span class="m"><i>G</i>=<i>R</i></span>, doubly stochastic</td><td class="n zero">0.00000</td><td class="n">0.00000</td><td class="n">0.53343</td></tr>
+</tbody>
+<caption>Direct enumeration over controlled overlap, <span class="m"><i>m</i></span>=16,
+<span class="m"><i>&phi;<sub>g</sub></i>=<i>&phi;<sub>s</sub></i></span>=0.5,
+1.2&times;10<sup>5</sup> draws per cell; displacement normalised by
+<span class="m"><i>v</i>/(<i>m</i>&minus;1)</span>. Correlation switches the send channel off completely
+(1.006 to 0.000) while moving the contraction by only <span class="m"><i>O</i>(1/<i>m</i>)</span>
+(0.466 to 0.533).</caption>
+</table>
+
+<h3>7.4 Dispersion, and what persistence does to it</h3>
+<p>Theorem 5 against simulation, <span class="m"><i>m</i></span>=16, for weight profiles that are nothing
+like a uniform random subset:</p>
+<table>
+<thead><tr><th style="text-align:left">weight profile</th><th><span class="m"><i>CV</i></span></th><th><span class="m"><i>&phi;<sub>g</sub></i></span> eff.</th><th>measured</th><th>Theorem 3</th><th>rel. err</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">lognormal <span class="m"><i>&sigma;</i></span>=0.3</td><td class="n">0.195</td><td class="n">0.9635</td><td class="n">1.571e&minus;4</td><td class="n">1.576e&minus;4</td><td class="n">0.32%</td></tr>
+<tr><td style="text-align:left">lognormal <span class="m"><i>&sigma;</i></span>=0.6</td><td class="n">0.438</td><td class="n">0.8389</td><td class="n">8.022e&minus;4</td><td class="n">8.004e&minus;4</td><td class="n">0.23%</td></tr>
+<tr><td style="text-align:left">lognormal <span class="m"><i>&sigma;</i></span>=1.0</td><td class="n">0.821</td><td class="n">0.5973</td><td class="n">2.811e&minus;3</td><td class="n">2.809e&minus;3</td><td class="n">0.09%</td></tr>
+<tr><td style="text-align:left">half the replicas idle</td><td class="n">1.000</td><td class="n">0.5000</td><td class="n">4.159e&minus;3</td><td class="n">4.167e&minus;3</td><td class="n">0.19%</td></tr>
+<tr><td style="text-align:left">one whale, rest equal</td><td class="n">1.394</td><td class="n">0.3397</td><td class="n">8.112e&minus;3</td><td class="n">8.100e&minus;3</td><td class="n">0.15%</td></tr>
+</tbody>
+</table>
+<p>Now the accumulation, at matched <span class="m"><i>CV</i></span>=0.5 in both columns. This is the
+difference between a failure that is redrawn and a weighting that is not.</p>
+<table>
+<thead><tr><th><span class="m"><i>T</i></span></th><th>persistent weights: mean</th><th>persistent: rms</th><th>fresh draws: mean</th><th>fresh draws: rms</th></tr></thead>
+<tbody>
+<tr><td class="n">10</td><td class="n">2.24</td><td class="n">2.53</td><td class="n">0.005</td><td class="n">0.42</td></tr>
+<tr><td class="n">50</td><td class="n">11.20</td><td class="n">12.49</td><td class="n">0.008</td><td class="n">0.96</td></tr>
+<tr><td class="n">200</td><td class="n">44.74</td><td class="n">50.09</td><td class="n">&minus;0.001</td><td class="n">1.88</td></tr>
+<tr><td class="n">800</td><td class="n">176.73</td><td class="n">195.54</td><td class="n">0.056</td><td class="n">3.79</td></tr>
+<tr><td class="n">3200</td><td class="n grow">705.07</td><td class="n">783.09</td><td class="n zero">0.103</td><td class="n">7.61</td></tr>
+</tbody>
+<caption>The persistent mean grows <b>linearly</b> (&times;4 for every &times;4 in
+<span class="m"><i>T</i></span>). The fresh-draw mean stays at zero and only its rms grows, as
+<span class="m">&radic;<i>T</i></span>. Same dispersion, different accumulation.</caption>
+</table>
+
+<h3>7.5 Staleness is the other failure</h3>
+<p>Uncorrected averaging annihilates disagreement <b>exactly at every delay tested</b>. The residue is
+created by the corrector, and grows monotonically with
+<span class="m">&Pi;=<i>&tau;p</i></span>, from <b>0.015 to 0.401</b> as
+<span class="m">&Pi;</span> goes 0.05 to 1, over two orders of magnitude of delay. For the EMA corrector
+and delays tested, correction restores the mean to within <b>4%</b> and <b>triples</b> the disagreement
+left standing (0.2354 to 0.7312).</p>
+<p>The split says why: the corrector's cross-replica <b class="recv">spread</b> lands in the contraction
+channel and its <b class="send">mean</b> in the displacement channel. Correction moves error
+<i>between</i> channels rather than removing it, and is least attractive exactly where receive-path
+failure has already loaded the contraction channel. <b>Correctors and receive-path reliability act on the
+same channel and should be tuned jointly.</b></p>
+
+<h3>7.6 Reproduction</h3>
+<p>Every number above comes from one command. Training evidence is the 45M preset (6 layers,
+<span class="m"><i>d</i></span>=512, block 512, GPT-2 tokenizer, tied embeddings) on WikiText-103, batch
+8, AdamW at <span class="m">3&times;10<sup>&minus;4</sup></span>, 600 warmup steps, cosine decay, with
+replicas stepped sequentially in one process, which buys bit-reproducibility at the cost of scale.</p>
+<table>
+<thead><tr><th style="text-align:left">section</th><th style="text-align:left">script</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">7.3, Theorem 4</td><td style="text-align:left"><code>verify_rho.py</code></td></tr>
+<tr><td style="text-align:left">7.4 upper, Theorem 5</td><td style="text-align:left"><code>verify_dispersion.py</code></td></tr>
+<tr><td style="text-align:left">7.4 lower, persistence</td><td style="text-align:left"><code>verify_persistence.py</code>, <code>verify_drift_identity.py</code></td></tr>
+<tr><td style="text-align:left">6.7, Proposition 6</td><td style="text-align:left"><code>verify_spectrum.py</code></td></tr>
+<tr><td style="text-align:left">9.1, the lifetime constant</td><td style="text-align:left"><code>verify_lifetime.py</code>, <code>verify_driven.py</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="s8"><span class="n">8</span>How this is useful</h2>
+<p class="dek">Four rules, and one worked case.</p>
+<div class="box">
+<div class="t">The rule</div>
+<ol style="margin:4px 0 2px">
+<li>Spend reliability budget on making replicas <b class="recv">receive</b> rather than <b class="send">send</b>.</li>
+<li>Carry <span class="m"><i>p&phi;<sub>s</sub></i></span> in guarantees, not <span class="m"><i>p</i></span>.</li>
+<li>Report a staleness corrector <i>with</i> the disagreement it buys back.</li>
+<li>If the send channel ever matters, couple the two failures: <b>do not adopt what you did not contribute to.</b></li>
+</ol>
+</div>
+
+<h3>8.1 Worked case: Agora</h3>
+<p>Pluralis's permissionless 8.6B run is the natural test, because it already logs the two channels
+separately. Its reduce-success distribution has a discrete band at <b>15/16 = 93.75%</b>, which is exactly
+one of sixteen replicas failing to deliver its slice in time. By Theorem 5 that corresponds to a weight
+dispersion of</p>
+<div class="eq sm"><span class="m"><i>CV</i> = &radic;((1&minus;<i>&phi;<sub>g</sub></i>)/<i>&phi;<sub>g</sub></i>) = 0.258</span></div>
+<p>Now compare that to the dispersion the protocol creates <i>deliberately</i> by weighting senders by
+sample count:</p>
+<table>
+<thead><tr><th style="text-align:left">source of dispersion</th><th><span class="m"><i>CV</i></span></th><th><span class="m"><i>&phi;<sub>g</sub></i></span> eff.</th><th>consensus step</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">accidental: their 15/16 band</td><td class="n">0.258</td><td class="n">0.9375</td><td class="n">1.067&times;</td></tr>
+<tr><td style="text-align:left">deliberate: sample counts at <span class="m"><i>CV</i></span>=0.40</td><td class="n">0.400</td><td class="n grow">0.8621</td><td class="n">1.160&times;</td></tr>
+<tr><td style="text-align:left">deliberate: sample counts at <span class="m"><i>CV</i></span>=0.50</td><td class="n">0.500</td><td class="n grow">0.8000</td><td class="n">1.250&times;</td></tr>
+</tbody>
+<caption>Only the first row is from their data. The others show what sample-count heterogeneity across
+consumer GPUs would cost. <b>Above <span class="m"><i>CV</i></span>=0.26 the deliberate weighting is a
+larger send perturbation than the accidental failures they monitor</b>, and unlike those failures it does
+not resample, so it drifts rather than averaging out.</caption>
+</table>
+<p>Three concrete recommendations fall out, none of which costs bandwidth:</p>
+<ul>
+<li><b>Decouple the weighting.</b> Weight gradients by sample count where that belongs, and average
+parameters uniformly. This restores the zero-mean property that makes Theorem 3's displacement harmless.</li>
+<li><b>Couple the failures.</b> A replica whose slice did not reach the reducer should decline the return
+write. By Theorem 4 this drives <span class="m"><i>&rho;</i>&rarr;1</span> and zeroes the send channel.</li>
+<li><b>Report the split.</b> They already log both counters. Plotting loss against
+<span class="m"><i>&phi;<sub>s</sub></i></span> alone, rather than against a merged participation number,
+is a free experiment with an existing dataset (&sect;9.2).</li>
+</ul>
+
+<h2 id="s9"><span class="n">9</span>How this can be extended</h2>
+<p class="dek">Ranked by how quickly you could actually do them.</p>
+
+<h3>9.1 Compose the two channels over time (worked, straightforward)</h3>
+<p>Theorems 1 and 3 are one-round. Compose them: disagreement decays as
+<span class="m">&#120124;[<i>S<sub>t</sub></i>]=<i>&kappa;</i><sup><i>t</i></sup><i>S</i><sub>0</sub></span>,
+each round displaces the mean in proportion to <span class="m"><i>S<sub>t</sub></i></span>, and with fresh
+draws the displacements are uncorrelated, so they sum to</p>
+<div class="eq sm"><span class="m">Var(<i>w&#772;</i><sub>&infin;</sub>&minus;<i>w&#772;</i><sub>0</sub>) =</span>
+<span class="frac"><u><span class="m"><i>S</i><sub>0</sub></span></u><s><span class="m"><i>m</i>(<i>m</i>&minus;1)</span></s></span>
+<span class="m"><i>A</i></span>, &nbsp;&nbsp;<span class="m"><i>A</i> := <i>B</i>/(1&minus;<i>&kappa;</i>)</span></div>
+<p>The <span class="m"><i>&phi;<sub>s</sub></i></span> in Theorem 3's numerator cancels exactly against
+the one Theorem 1 puts in the gap, and the same <span class="m"><i>A</i></span> is also the steady-state
+per-round drift when gradients inject disagreement at rate
+<span class="m"><i>&sigma;</i><sup>2</sup></span>, since
+<span class="m"><i>S</i>* = <i>&sigma;</i><sup>2</sup>/(1&minus;<i>&kappa;</i>)</span>. Verified to 1.7%
+decaying and 0.28% driven. Curiosity worth checking:
+<span class="m"><i>&phi;<sub>g</sub></i>=&frac12;</span> is a fixed point where
+<span class="m"><i>A</i></span>=1 for every <span class="m"><i>&phi;<sub>s</sub></i></span> and every
+<span class="m"><i>m</i></span>, measured at both <span class="m"><i>m</i></span>=8 and 16. This is the
+least surprising of the extensions, since it is a geometric sum over martingale increments, but it is
+exact and it is the right object once &sect;6.6 says the increments may not be martingale at all.</p>
+
+<h3>9.2 Re-plot an experiment that has already been run (free, highest value)</h3>
+<p>Agora's reported operating threshold is that loss degrades only when all-reduce participation falls
+below about 85%. That threshold is measured on a <b>merged</b> metric: the fraction of expected
+contributors that complete a round, which folds gather and return into one number. Their Table 7 injection
+cases <i>do</i> separate the two. Theorem 1 predicts that the merged threshold is an artifact: loss should
+depend on <span class="m"><i>&phi;<sub>s</sub></i></span> alone, and the 85% number should move when the
+same participation is reallocated between the paths. Re-plotting the existing data against
+<span class="m"><i>&phi;<sub>s</sub></i></span> tests the central claim of this work at zero experimental
+cost. <b>This is the single most informative thing anyone could do next.</b></p>
+
+<h3>9.3 Measure the dispersion that &sect;6.6 predicts matters</h3>
+<p>Nobody has reported the coefficient of variation of per-round sample counts in a permissionless run.
+It is a one-line addition to existing logging, it immediately gives
+<span class="m"><i>&phi;<sub>g</sub></i></span> by Theorem 5, and it decides whether the deliberate
+weighting or the accidental failures dominate the send channel.</p>
+
+<h3>9.4 Bursty failure, where the i.i.d. assumption really breaks</h3>
+<p>Every result here assumes <span class="m"><i>G</i></span> and <span class="m"><i>R</i></span> are drawn
+afresh each round. &sect;6.6 shows what persistence does to the <i>weights</i>; the harder question is
+temporally correlated <i>failure</i>, where a node that drops one round is likely to drop the next. The
+finite-population identities still hold per round, so the per-round theorems survive; what changes is the
+accumulation, and &sect;9.1's geometric sum is then the wrong object. A Markov-modulated availability
+model is the natural first step.</p>
+
+<h3>9.5 The reducer count, not the replica count</h3>
+<p>Theorem 1's leading term <span class="m">(1&minus;<i>&phi;<sub>s</sub></i>)</span> is independent of
+<span class="m"><i>m</i></span>. Yet the systems literature says convergence under sparse averaging
+"constrains the replica count" and that larger stages degrade weight averaging. The operator does not say
+that. What it says is that the binding quantity is
+<span class="m"><i>&phi;<sub>s</sub></i></span>, and in a reduce-scatter and all-gather collective the
+receive path fails in quanta of <span class="m">1/<i>R</i></span>, where
+<span class="m"><i>R</i></span> is the <b>reducer</b> count: Agora runs 4 reducers per body stage and
+reports an averaging-success band at exactly 75%. Whether raising
+<span class="m"><i>R</i></span>, which costs no per-peer bandwidth because the shards simply get finer,
+buys anything is an open and testable question. The honest caveat is that Theorem 1 is linear in
+<span class="m"><i>&phi;<sub>s</sub></i></span>, so at leading order the granularity should not matter and
+only the tail should improve. Worth settling.</p>
+
+<h3>9.6 Beyond one round and one stage</h3>
+<p>Three further directions, in increasing difficulty: a convergence guarantee under heterogeneous
+objectives rather than a one-round identity; the interaction between the two channels and pipeline
+parallelism, where a stage's replicas average while activations route across stages; and scale, since the
+training evidence here is 45M parameters, and the 8.6B behaviour is inferred from the operator rather than
+observed.</p>
+
+<div class="key" style="margin-top:22px">
+<div class="t">What this does not claim</div>
+<p style="margin:2px 0">The step-size result is a <b>sufficient</b> condition: a step size tuned on nominal
+<span class="m"><i>p</i></span> exceeds it, which is a statement about the certificate, not a proof of
+instability. The identities are <b>one round</b>, exact for arbitrary fixed weights, not a convergence
+guarantee under heterogeneous objectives. The corrector trade-off is measured for the tested EMA and
+delays, not a no-free-lunch theorem. Theorem 5's identity is exact and one round; the linear-in-<span class="m"><i>T</i></span>
+drift additionally assumes weights that persist <i>and</i> correlate with deviations, which is argued
+physically and simulated, not measured in a deployed run. Training evidence is 45M parameters on
+WikiText-103 with replicas stepped sequentially in one process.</p>
+</div>
+</div></body></html>

@@ -78,11 +78,13 @@
 <div class="wrap">
 
 <header>
-  <p class="venue">CODEC-FM @ NeurIPS 2026 · Tiny Paper</p>
+  <p class="venue">CODEC-FM @ NeurIPS 2026 · Accepted, poster</p>
   <h1>Which Half of Participation Does the Sparse-Averaging Contraction Need?</h1>
   <p class="author">Nirodya Pussadeniya · School of Information Technology, Deakin University, Australia</p>
   <nav>
     <a href="https://github.com/Pusse-01/sparse-averaging-participation/raw/main/paper/main.pdf">Paper (PDF)</a>
+    <a href="https://github.com/Pusse-01/sparse-averaging-participation/raw/main/poster/poster-A1-594x841mm.pdf">Poster (A1)</a>
+    <a href="https://github.com/Pusse-01/sparse-averaging-participation/raw/main/poster/study-guide.pdf">Study guide</a>
     <a href="https://github.com/Pusse-01/sparse-averaging-participation">Code</a>
     <a href="https://openreview.net/forum?id=MTzRGBVAfc">OpenReview</a>
   </nav>
@@ -91,7 +93,7 @@
 <p class="lede">Decentralized training keeps replicas in sync by periodically averaging a
 random subset of their weights. Every guarantee for this assumes each replica both
 <strong>contributes</strong> to the average and <strong>receives</strong> the result.
-In a real system those are two network events that fail independently — and are
+In a real system those are two network events that fail independently, and are
 already logged as two separate counters. We asked which half the guarantee actually
 needs.</p>
 
@@ -106,7 +108,7 @@ and <code>φ<sub>s</sub></code> for receive (adopt). The two are not interchange
   <tr>
     <td><strong>Receive</strong> failure</td>
     <td class="recv">reduces it linearly</td>
-    <td class="muted">—</td>
+    <td class="muted">none</td>
   </tr>
   <tr>
     <td><strong>Send</strong> failure</td>
@@ -116,8 +118,8 @@ and <code>φ<sub>s</sub></code> for receive (adopt). The two are not interchange
 </table>
 
 <p>So replicas still agree <em>exactly</em> when every replica receives, however few
-contribute. Send failures instead act on a second channel — the value replicas agree
-on — which standard mixing-matrix analysis <em>cannot represent</em>: double
+contribute. Send failures instead act on a second channel, the value replicas agree
+on, which standard mixing-matrix analysis <em>cannot represent</em>: double
 stochasticity is precisely the statement that a round preserves the mean, so that
 channel is zero by assumption, not merely unstudied.</p>
 
@@ -125,17 +127,78 @@ channel is zero by assumption, not merely unstudied.</p>
   <p style="margin:0"><strong>What it costs you.</strong> The effective averaging rate
   is <code>p·φ<sub>s</sub></code>, not <code>p</code>, so the admissible step size is
   narrower than published. And a staleness corrector turns out to <em>transfer</em>
-  error between the two channels rather than remove it — it restores the mean and
+  error between the two channels rather than remove it: it restores the mean and
   increases the disagreement left standing.</p>
 </div>
 
+<h2>Three further results</h2>
+
+<p>The split raises three questions, and the same three finite-population
+identities settle all of them. Each is exact, and each has a script in the repo
+that reproduces it on a laptop with nothing but numpy.</p>
+
+<p><strong>One knob between the two failure regimes.</strong> Independent failure
+and correlated failure are different theories, and deployments lie between them.
+Writing <code>ρ</code> for the normalised correlation between the two phases
+failing on the same replica, at equal rates the whole displacement collapses to
+<code>2φ(1−φ)(1−ρ)·v/(m−1)</code>. Correlation switches the send channel off
+completely while moving the contraction by only <code>O(1/m)</code>, so
+<code>ρ</code> is an <em>architectural choice</em> rather than noise: a collective
+all-reduce is all-or-nothing, hence <code>ρ = 1</code>, and the classical theory is
+exactly right there; pool- and aggregator-based designs with per-phase failure sit
+at <code>ρ ≈ 0</code>, where it is exactly wrong.</p>
+
+<p><strong>The send fraction is a weight dispersion, not a failure rate.</strong>
+For <em>any</em> aggregation weights summing to one, with every replica receiving,
+the displacement equals Theorem 3 evaluated at
+<code>φ<sub>g</sub> = 1/(1 + CV²)</code>, with <code>CV</code> the coefficient of
+variation of the weights. Uniform sampling of the gather set is the special case:
+its indicator weights satisfy <code>CV² = (1−φ<sub>g</sub>)/φ<sub>g</sub></code>
+exactly, for every <code>m</code>. So the send channel never cared about failure.
+It cares about dispersion, and failure is only one way to get it.</p>
+
+<div class="card">
+  <p style="margin:0"><strong>Why that one bites.</strong> Weighting senders by the
+  samples they processed, as a permissionless 8.6B-parameter run does, therefore
+  <em>is</em> a send-failure rate. Unlike a dropped packet it is <strong>permanent</strong>
+  rather than redrawn each round, which is exactly the property the zero-mean
+  argument relies on. And the same <code>CV</code> returns a third time as an
+  algebraic identity: the weighted consensus takes a step
+  <code>1/φ<sub>g</sub></code> times the one the uniform mean takes, which no
+  learning-rate schedule sees. The free fix is to weight <em>gradients</em> by
+  samples and average <em>parameters</em> uniformly.</p>
+</div>
+
+<p><strong>The named remedy&rsquo;s own parameter is zero here.</strong> Push-sum is the
+standard remedy for mixing that is not doubly stochastic, and its theory is priced
+by <code>δ = min<sub>i</sub> π<sub>i</sub></code>, which requires the stationary
+vector to be unique and strictly positive. The operator&rsquo;s spectrum is exactly
+<code>{1}<sup>m−|R|</sup> ∪ {k/|G|} ∪ {0}<sup>|R|−1</sup></code> with
+<code>k = |G ∩ R|</code>, and the two phases break the precondition by two
+<em>different</em> mechanisms: a replica that never contributes is transient, so it
+carries no stationary mass; one that never receives is absorbing, so the mass has
+nowhere unique to sit. Either way <code>δ = 0</code>. The asymmetry reappears in the
+Perron structure by a route independent of the proofs above. Push-sum the algorithm
+may still help; the analysis that licenses it does not transfer.</p>
+
 <h2>The rule</h2>
 <p>Spend reliability budget on making replicas <strong>receive</strong> rather than
-send; carry <code>p·φ<sub>s</sub></code> in guarantees rather than <code>p</code>; and
-report a staleness corrector together with the disagreement it buys back.</p>
+send; carry <code>p·φ<sub>s</sub></code> in guarantees rather than <code>p</code>;
+report a staleness corrector together with the disagreement it buys back; and if the
+send channel matters to you, couple the two failures, so that a replica which fails
+to contribute also declines to adopt.</p>
+
+<h2>The poster</h2>
+<p>The A1 poster carries the whole argument as one page, including a four-line
+proof panel for the two theorems:
+<a href="https://github.com/Pusse-01/sparse-averaging-participation/raw/main/poster/poster-A1-594x841mm.pdf">poster-A1-594x841mm.pdf</a>.
+For the long version there is a 14-page
+<a href="https://github.com/Pusse-01/sparse-averaging-participation/raw/main/poster/study-guide.pdf">study guide</a>
+that starts from the prior work and ends at the open problems, with every proof
+written out.</p>
 
 <h2>Check it yourself, in seconds</h2>
-<p>The central claim is a closed-form identity — no GPU, no dataset:</p>
+<p>The central claim is a closed-form identity, with no GPU and no dataset:</p>
 <pre><code>git clone https://github.com/Pusse-01/sparse-averaging-participation
 cd sparse-averaging-participation
 pip install numpy
@@ -145,6 +208,11 @@ of the paper: as a fixed 25% failure budget moves from the send path to the rece
 path, the effective receive fraction <code>ψ</code> falls from 1.000 to 0.763 while the
 predicted mean displacement moves the other way, 0.0125 → 0.0222. The two channels
 move in opposite directions.</p>
+<p>The three further results have their own scripts, also numpy only:
+<code>poster/verify_rho.py</code>, <code>poster/verify_dispersion.py</code>,
+<code>poster/verify_drift_identity.py</code> and
+<code>poster/verify_spectrum.py</code>. The last of these is exhaustive over all
+4930 subset pairs at <code>m = 5, 6</code>.</p>
 
 <h2>A prediction we falsified</h2>
 <figure>
@@ -152,7 +220,7 @@ move in opposite directions.</p>
   <figcaption>The send channel carries a <code>1/(m−1)</code> prefactor, so it should
   dominate at small <code>m</code>. We pre-registered that crossover and tested it: at
   <code>m=4</code>, where the send channel is five times its value at <code>m=16</code>,
-  the receive path is <em>still</em> the costlier one. Reported as a negative result —
+  the receive path is <em>still</em> the costlier one. Reported as a negative result:
   it means the design rule carries no <code>m</code>-dependent caveat.</figcaption>
 </figure>
 
@@ -161,12 +229,16 @@ move in opposite directions.</p>
 <code>m</code>, with no distributional assumption and no replica homogeneity. It is a
 one-round statement, not a convergence guarantee under heterogeneous objectives. The
 empirical work is at 45M parameters with <code>m ≤ 16</code> and replicas simulated
-sequentially; read the deployment recommendation at that scale.</p>
+sequentially; read the deployment recommendation at that scale. The dispersion
+identity is likewise one round and exact, but the claim that persistent weights make
+the displacement drift linearly in <code>T</code> assumes weights that persist
+<em>and</em> correlate with the deviations, and no deployment currently reports its
+weight <code>CV</code>, so the numbers quoted for that case are illustrative.</p>
 
 <footer>
   <p>Per-run JSON summaries for every table are in
   <a href="https://github.com/Pusse-01/sparse-averaging-participation/tree/main/results"><code>results/</code></a>,
-  and the analysis reads them directly with <code>--from-json</code> — no Weights &amp; Biases needed.</p>
+  and the analysis reads them directly with <code>--from-json</code>, so no Weights &amp; Biases is needed.</p>
   <p>MIT licensed · <a href="https://github.com/Pusse-01/sparse-averaging-participation">github.com/Pusse-01/sparse-averaging-participation</a></p>
 </footer>
 
