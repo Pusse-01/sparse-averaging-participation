@@ -57,9 +57,9 @@ add("op", r'''
       </div>
       <p class="note" style="margin-top:0"><span class="m"><i>&phi;<sub>g</sub></i>=<i>&phi;<sub>s</sub></i>=1</span> recovers the standard operator. Everything that follows is <b>exact for arbitrary fixed <span class="m"><i>&delta;</i></span></b>; only <span class="m"><i>G</i></span> and <span class="m"><i>R</i></span> are random, so no distributional assumption and no replica homogeneity, and heterogeneous data does not touch it.</p>
       <p class="note">Three finite-population identities for a uniform <span class="m"><i>A</i></span>, <span class="m">|<i>A</i>|=<i>k</i></span>, over a zero-sum population are the <i>whole</i> toolkit:<br>
-      <span class="m">&#120124;[&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i>] = 0</span>, &nbsp;
-      <span class="m">&#120124;[(&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i>)<sup>2</sup>] = <span class="frac"><u><i>k</i>(<i>m</i>&minus;<i>k</i>)</u><s><i>m</i>&minus;1</s></span><span class="frac"><u><i>S</i></u><s><i>m</i></s></span></span>, &nbsp;
-      <span class="m">&#120124;[&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i><sup>2</sup>] = <span class="frac"><u><i>k</i></u><s><i>m</i></s></span><i>S</i></span>. &nbsp; Every result below is two applications, one over <span class="m"><i>G</i></span> and one over <span class="m"><i>R</i></span>.</p>
+      <span class="idn">(1)</span>&nbsp;<span class="m">&#120124;[&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i>] = 0</span>, &nbsp;
+      <span class="idn">(2)</span>&nbsp;<span class="m">&#120124;[(&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i>)<sup>2</sup>] = <span class="frac"><u><i>k</i>(<i>m</i>&minus;<i>k</i>)</u><s><i>m</i>&minus;1</s></span><span class="frac"><u><i>S</i></u><s><i>m</i></s></span></span>, &nbsp;
+      <span class="idn">(3)</span>&nbsp;<span class="m">&#120124;[&sum;<sub><i>A</i></sub><i>&delta;<sub>i</sub></i><sup>2</sup>] = <span class="frac"><u><i>k</i></u><s><i>m</i></s></span><i>S</i></span>. &nbsp; Every result below is two applications of <span class="idn">(1)</span>&ndash;<span class="idn">(3)</span>, one over <span class="m"><i>G</i></span> and one over <span class="m"><i>R</i></span>.</p>
     </div>
   </section>''')
 
@@ -77,7 +77,7 @@ add("thm1", r'''
       </div>
       <p>Over the whole model, <span class="m">&#120124;&#8214;&Delta;&prime;&#8214;<sup>2</sup> = (1&minus;<i>p&psi;</i>)&#8214;&Delta;&#8214;<sup>2</sup></span> with effective receive fraction <span class="m"><i>&psi;</i> = <span class="recv"><i>&phi;<sub>s</sub></i></span> + <i>O</i>(1/<i>m</i>)</span>.</p>
       <div class="key">
-        <div class="t">The surprise</div>
+        <div class="t">Corollary 2 &middot; the surprise</div>
         <p><span class="m"><span class="recv"><i>&phi;<sub>s</sub></i></span> = 1 &nbsp;&rArr;&nbsp; &#120124;[<i>S</i>&prime;] = 0 &nbsp;for <b>any</b> <span class="send"><i>&phi;<sub>g</sub></i></span> &gt; 0.</span></p>
         <p style="margin-top:2.2mm">If every replica receives, the replicas agree <b>exactly</b>, even if only one contributed. Everyone adopting the <i>same</i> number is consensus, whatever that number is. <span class="send">Sending is not what the contraction needs.</span></p>
       </div>
@@ -110,7 +110,7 @@ add("proof", r'''
   <section>
     <h2><i>7</i> Both theorems, in four lines</h2>
     <div class="body">
-      <p style="margin-top:0">Condition on <span class="m"><i>G</i></span>, so <span class="m"><i>b</i></span> is fixed. A replica in <span class="recv m"><i>R</i></span> ends at <span class="m"><i>w&#772;</i>+<i>b</i></span>, one outside keeps <span class="m"><i>w<sub>i</sub></i></span>, and the new mean is <span class="m"><i>w&#772;</i> + (|<i>R</i>|/<i>m</i>)<i>b</i> &minus; (1/<i>m</i>)&sum;<sub><i>R</i></sub><i>&delta;<sub>i</sub></i></span>. Expand <span class="m"><i>S</i>&prime;</span> and <span class="m">(<i>w&#772;</i>&prime;&minus;<i>w&#772;</i>)<sup>2</sup></span>, then take the expectation over <span class="m"><i>R</i></span> with identities&nbsp;2 and&nbsp;3, and over <span class="m"><i>G</i></span> with identity&nbsp;2:</p>
+      <p style="margin-top:0">Condition on <span class="m"><i>G</i></span>, so <span class="m"><i>b</i></span> is fixed. A replica in <span class="recv m"><i>R</i></span> ends at <span class="m"><i>w&#772;</i>+<i>b</i></span>, one outside keeps <span class="m"><i>w<sub>i</sub></i></span>, and the new mean is <span class="m"><i>w&#772;</i> + (|<i>R</i>|/<i>m</i>)<i>b</i> &minus; (1/<i>m</i>)&sum;<sub><i>R</i></sub><i>&delta;<sub>i</sub></i></span>. Expand <span class="m"><i>S</i>&prime;</span> and <span class="m">(<i>w&#772;</i>&prime;&minus;<i>w&#772;</i>)<sup>2</sup></span>, then take the expectation over <span class="m"><i>G</i></span> with <span class="idn">(1)</span> and <span class="idn">(2)</span>, and over <span class="m"><i>R</i></span> with <span class="idn">(2)</span> and <span class="idn">(3)</span>:</p>
       <div class="eq m sm">
         &#120124;<sub><i>G</i></sub>[<i>b</i>] = 0, &nbsp;&nbsp;
         &#120124;<sub><i>G</i></sub>[<i>b</i><sup>2</sup>] = <span class="frac"><u><i>S</i></u><s><i>m</i>(<i>m</i>&minus;1)</s></span>

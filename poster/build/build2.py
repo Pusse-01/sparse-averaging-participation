@@ -6,6 +6,8 @@ from blocks import B
 from body4 import FOOT
 
 D = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("POSTER_OUT", os.path.join(D, "..", "out"))
+os.makedirs(OUT, exist_ok=True)
 f = float(sys.argv[1]) if len(sys.argv) > 1 else 0.72
 cuts = json.loads(sys.argv[2]) if len(sys.argv) > 2 else [5, 10]
 
@@ -31,7 +33,7 @@ for i, g in enumerate(groups):
 doc = (HEAD + TOP + '<main>\n' + "\n".join(cols) + '\n</main>\n'
        + FOOT + '\n</div></div></div>\n</body></html>\n')
 assert "—" not in doc and "&mdash;" not in doc, "em dash present"
-open(os.path.join(D, "../out/poster9_a0.html"), "w").write(doc)
+open(os.path.join(OUT, "poster9_a0.html"), "w").write(doc)
 
 PW, PH = 594, 841
 h = doc
@@ -51,6 +53,6 @@ def _scale_attr(m):
                               lambda k: f"{float(k.group(1))*f:.4g}mm", m.group(1)) + '"'
 head_end = h.index("</style>")
 h = h[:head_end] + re.sub(r'style="([^"]*mm[^"]*)"', _scale_attr, h[head_end:])
-open(os.path.join(D, "../out/poster9_a1.html"), "w").write(h)
+open(os.path.join(OUT, "poster9_a1.html"), "w").write(h)
 print(f"f={f} cuts={cuts}  body {6.2*f:.2f}mm = {6.2*f*2.8346:.1f}pt")
 print("  ".join("|".join(k for k,_ in g) for g in groups))

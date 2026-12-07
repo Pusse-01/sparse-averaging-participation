@@ -76,6 +76,7 @@ HEAD = r'''<!DOCTYPE html>
   .frac>u{display:block;border-bottom:.055em solid currentColor;padding:0 .22em;text-decoration:none}
   .frac>s{display:block;padding:0 .22em;text-decoration:none}
   sub,sup{font-size:.63em;line-height:0}
+  .idn{font-family:var(--sans);font-weight:800;color:var(--ink)}
   .note{font-size:5.4mm;color:var(--mute);line-height:1.42;margin-top:2.6mm}
   .thm{border-left:1.4mm solid var(--ink);padding-left:4mm;margin-top:3.4mm}
   .thm .tag{font-size:5.3mm;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
